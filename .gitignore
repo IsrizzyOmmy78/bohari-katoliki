@@ -1,0 +1,14 @@
+# Python / Django
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+staticfiles/
+
+# Local data & secrets
+.env
+.mysql/
+media/
+
+# Node helpers (extraction only)
+node_modules/

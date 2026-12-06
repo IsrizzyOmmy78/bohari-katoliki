@@ -1,0 +1,104 @@
+/* Auth / account UI - uses the existing Bohari Katoliki palette */
+#signModal .modal-card {
+  width: min(520px, 100%);
+}
+#signModal .auth-head {
+  padding-right: 36px;
+}
+#signModal .auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 6px 0 16px;
+}
+#signModal .auth-tab {
+  flex: 1;
+  border: 1px solid var(--line, #d8e2da);
+  background: #fff;
+  color: var(--green, #174b38);
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#signModal .auth-tab.active {
+  background: var(--green, #174b38);
+  border-color: var(--green, #174b38);
+  color: #fff;
+}
+#signModal .auth-msg {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 14px;
+  white-space: pre-line;
+}
+#signModal .auth-error {
+  background: #fdecea;
+  color: #7a1f1f;
+  border: 1px solid #f3c1bd;
+}
+#signModal .auth-success {
+  background: #e7f4ec;
+  color: #14532d;
+  border: 1px solid #bfe3cd;
+}
+#signModal .auth-section {
+  margin-top: 18px;
+  border-top: 1px solid var(--line, #e7ded0);
+  padding-top: 12px;
+}
+#signModal .auth-section summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--green, #174b38);
+  margin-bottom: 8px;
+}
+#signModal .auth-logout {
+  margin-top: 16px;
+  background: #8a2f2f !important;
+}
+#signModal .auth-orders {
+  max-height: 260px;
+  overflow: auto;
+  margin-top: 8px;
+}
+#signModal .auth-order {
+  border: 1px solid var(--line, #e7ded0);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #fffdf8;
+}
+#signModal .auth-order-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--green, #174b38);
+  text-transform: capitalize;
+}
+#signModal .auth-order ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.lang-switch{display:inline-flex;gap:4px;align-items:center;margin-left:6px;vertical-align:middle}
+.lang-switch button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:700 11px/1 Arial,Helvetica,sans-serif;padding:7px 8px;border-radius:8px;cursor:pointer;min-width:34px}
+.lang-switch button.active{background:#e3bd55;color:#123f30;border-color:#e3bd55}
+@media(max-width:760px){.lang-switch{margin-left:2px}.lang-switch button{padding:6px 6px;min-width:30px}}
+/* Admin footer password gate */
+.bk-gate-overlay{position:fixed;inset:0;z-index:10050;background:rgba(13,28,22,.72);display:none;align-items:center;justify-content:center;padding:20px}
+.bk-gate-overlay.open{display:flex}
+.bk-gate-card{width:100%;max-width:360px;background:#fbf7ef;border-radius:16px;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-family:Arial,Helvetica,sans-serif;color:#24382f}
+.bk-gate-card h3{margin:0 0 4px;font-size:19px;color:#0f3d5e}
+.bk-gate-card p{margin:0 0 16px;font-size:12px;color:#6b7780}
+.bk-gate-card label{display:block;font-size:12px;font-weight:700;color:#6b7780;margin-bottom:5px}
+.bk-gate-card input{width:100%;padding:11px 12px;border:1px solid #e0e6ea;border-radius:9px;font:inherit;margin-bottom:12px;box-sizing:border-box}
+.bk-gate-card .bk-gate-err{display:none;background:#fde8e7;color:#b42318;border-radius:8px;padding:9px 11px;font-size:12px;margin-bottom:12px}
+.bk-gate-card .bk-gate-err.show{display:block}
+.bk-gate-actions{display:flex;gap:8px}
+.bk-gate-card button{flex:1;border:0;border-radius:9px;padding:11px;font-weight:700;cursor:pointer;font:inherit}
+.bk-gate-card button[type=submit]{background:#0f3d5e;color:#fff}
+.bk-gate-card button.bk-gate-cancel{background:#e8eef2;color:#0f3d5e}
+.bk-gate-card button:disabled{opacity:.6;cursor:not-allowed}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bohari Katoliki — Admin Login</title>
+<style>
+:root{--navy:#0f3d5e;--cream:#fbf7ef;--gold:#b8893b;--ink:#24313b;--muted:#6b7780;--line:#e0e6ea;--danger:#b42318}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 20% 0%,#134b73,transparent),var(--navy)}
+.card{width:100%;max-width:390px;background:var(--cream);border-radius:18px;padding:34px 30px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.brand{font-family:Georgia,serif;font-size:24px;color:var(--navy);margin:0 0 2px}
+.sub{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 5px}
+input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;margin-bottom:14px;font:inherit}
+input:focus{outline:2px solid rgba(15,61,94,.25);border-color:var(--navy)}
+button{width:100%;border:0;border-radius:9px;padding:12px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+button:hover{background:#123250}
+.err{background:#fde8e7;color:var(--danger);border-radius:9px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.nonfield{color:var(--danger);font-size:13px;margin-bottom:10px}
+.foot{margin-top:18px;text-align:center;font-size:12px;color:var(--muted)}
+.foot a{color:var(--navy)}
+.help{color:var(--muted);font-size:12px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 class="brand">Bohari Katoliki</h1>
+  <div class="sub">Admin Dashboard</div>
+  {% if error %}
+    <div class="err" role="alert">{{ error }}</div>
+  {% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <label for="id_username">Jina la mtumiaji au barua pepe</label>
+    <input id="id_username" name="username" type="text" autocomplete="username" value="{{ request.POST.username|default:'' }}" placeholder="admin au admin@bohari.local" required autofocus>
+    <label for="id_password">Nenosiri</label>
+    <input id="id_password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Ingia</button>
+  </form>
+  <div class="foot"><a href="/">← Rudi dukani</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,377 @@
+﻿<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bohari Katoliki â€” Admin Dashboard</title>
+<style>
+:root{--navy:#0f3d5e;--navy2:#123d63;--cream:#fbf7ef;--gold:#b8893b;--ink:#24313b;--muted:#6b7780;--line:#e0e6ea;--ok:#0b7a4b;--danger:#b42318;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.sidebar{background:var(--navy);color:#eaf2f8;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.sidebar h1{font-family:Georgia,serif;font-size:20px;margin:0 0 4px;line-height:1.2;color:#fff}
+.sidebar .sub{font-size:12px;color:#9fc4de;margin-bottom:18px}
+.navlink{display:block;padding:10px 12px;border-radius:9px;color:#dbe9f3;cursor:pointer;margin:2px 0}
+.navlink:hover,.navlink.active{background:rgba(255,255,255,.13);color:#fff}
+.sidebar .spacer{flex:1}
+.sidebar .bottom{font-size:12px;color:#a9c7db;border-top:1px solid rgba(255,255,255,.18);padding-top:12px;margin-top:12px}
+.main{padding:26px 30px 60px;overflow:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.topbar h2{font-family:Georgia,serif;font-size:27px;margin:0}
+.topbar .meta{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--navy);color:#fff;font-weight:600}
+button.secondary{background:#e8eef2;color:var(--navy)}
+button.danger{background:#fde8e7;color:var(--danger)}
+button.ok{background:#e4f5ec;color:var(--ok)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(15,61,94,.05)}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{color:var(--muted);font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(15,61,94,.05)}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;background:#f8fafc}
+tr:hover td{background:#fafcff}
+td .thumb{width:44px;height:36px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+td .actions{display:flex;gap:6px}
+td .actions button{padding:5px 9px;font-size:12px}
+.badge{display:inline-block;padding:3px 8px;border-radius:99px;background:#eef3f6;color:var(--navy);font-size:11px;font-weight:700}
+.badge.warn{background:#fff4df;color:#8a5b00}.badge.ok{background:#e4f5ec;color:var(--ok)}.badge.bad{background:#fde8e7;color:var(--danger)}
+.formwrap{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.formwrap.open{display:block}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.field.full{grid-column:1/-1}
+.form-actions{display:flex;gap:10px;margin-top:16px}
+.msg{padding:10px 12px;border-radius:8px;margin-bottom:12px;display:none}
+.msg.show{display:block}.msg.ok{background:#e4f5ec;color:var(--ok)}.msg.err{background:#fde8e7;color:var(--danger)}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+details summary{cursor:pointer;color:var(--navy);font-weight:600}
+.items{font-size:12px;color:var(--muted);margin-top:6px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto}.main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h1>Bohari Katoliki</h1>
+    <div class="sub">Admin Dashboard</div>
+    <div class="navlink active" data-view="overview">Muhtasari</div>
+    <div class="navlink" data-view="products">Bidhaa</div>
+    <div class="navlink" data-view="categories">Makundi</div>
+    <div class="navlink" data-view="subcategories">Makundi Ndogo</div>
+    <div class="navlink" data-view="teams">Vikundi</div>
+    <div class="navlink" data-view="bundles">Vifurushi</div>
+    <div class="navlink" data-view="orders">Oda</div>
+    <div class="navlink" data-view="newsletter">Barua pepe</div>
+    <div class="navlink" data-view="notifications">Arifa</div>
+    <div class="navlink" data-view="users">Watumiaji</div>
+    <div class="spacer"></div>
+    <a class="navlink" href="/">← Rudi dukani</a>
+    <form method="post" action="/dashboard/logout/" style="margin:0"><button type="submit" class="navlink" style="width:100%;text-align:left;background:transparent;border:0;color:#dbe9f3;cursor:pointer;font:inherit">Toka (Logout)</button></form>
+    <div class="bottom">Imesajiliwa kama<br><b>{{ admin_name }}</b></div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><div><h2 id="viewTitle">Muhtasari</h2><div class="meta" id="viewMeta">Takwimu za duka</div></div></div>
+    <div id="msg" class="msg"></div>
+    <section id="view-overview"></section>
+    <section id="view-products" hidden></section>
+    <section id="view-categories" hidden></section>
+    <section id="view-subcategories" hidden></section>
+    <section id="view-teams" hidden></section>
+    <section id="view-bundles" hidden></section>
+    <section id="view-orders" hidden></section>
+    <section id="view-newsletter" hidden></section>
+    <section id="view-notifications" hidden></section>
+    <section id="view-users" hidden></section>
+  </main>
+</div>
+
+<script>
+(function(){
+"use strict";
+const csrf = (document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/)||[])[1]||"";
+function notify(text, ok){
+  const box=document.getElementById("msg");
+  box.textContent=text; box.className="msg show "+(ok?"ok":"err");
+  clearTimeout(notify._t); notify._t=setTimeout(()=>box.className="msg",5000);
+}
+async function api(path, options){
+  options=options||{};
+  const headers={};
+  if(csrf) headers["X-CSRFToken"]=csrf;
+  let body=options.body;
+  if(body && !(body instanceof FormData)){headers["Content-Type"]="application/json"; body=JSON.stringify(body);}
+  const res=await fetch(path,{method:options.method||"GET",headers,body,credentials:"same-origin"});
+  if(res.status===401||res.status===403){ window.location.href="/dashboard/login/?next=/dashboard/"; throw new Error("login"); }
+  const text=await res.text(); let data=null;
+  if(text){try{data=JSON.parse(text)}catch(e){data=text}}
+  if(!res.ok){
+    let m="Hitilafu";
+    if(data&&typeof data==="object") m=Object.values(data).flat().join(" ");
+    else if(data) m=String(data);
+    throw new Error(m);
+  }
+  return data;
+}
+const money=n=>"TZS "+Number(n||0).toLocaleString("en-TZ");
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={products:[],categories:[],subcategories:[],teams:[],bundles:[],orders:[],newsletter:[],notifications:[],users:[]};
+
+async function loadAll(){
+  const keys=Object.keys(state);
+  await Promise.all(keys.map(async k=>{try{state[k]=await api("/api/admin/"+k+"/")}catch(e){state[k]=[]}}));
+}
+
+function table(headers, rows, emptyText){
+  if(!rows.length) return '<div class="empty">'+(emptyText||"Hakuna taarifa kwa sasa.")+'</div>';
+  return '<div style="overflow:auto"><table><thead><tr>'+headers.map(h=>"<th>"+h+"</th>").join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';
+}
+
+function field(name,label,type,opts){
+  opts=opts||{};
+  const full=(opts.full?' full':'');
+  let input="";
+  if(type==="textarea") input='<textarea name="'+name+'" '+(opts.required?'required':'')+'>'+esc(opts.value||"")+'</textarea>';
+  else if(type==="select"){
+    const options=(opts.options||[]).map(o=>'<option value="'+esc(o.value)+'"'+(String(opts.value)===String(o.value)?' selected':'')+'>'+esc(o.label)+'</option>').join("");
+    input='<select name="'+name+'"'+(opts.required?' required':'')+'>'+options+"</select>";
+  }
+  else if(type==="checkbox") input='<input type="checkbox" name="'+name+'"'+(opts.value?' checked':'')+'>';
+  else if(type==="file") input='<input type="file" name="'+name+'" accept="'+(opts.accept||"")+'">';
+  else input='<input type="'+type+'" name="'+name+'" value="'+esc(opts.value||"")+'"'+(opts.required?' required':'')+'>';
+  return '<div class="field'+full+'"><label>'+esc(label)+'</label>'+input+'</div>';
+}
+
+function formHTML(fields){return '<div class="formgrid">'+fields.join("")+'</div>';}
+
+function openForm(view, row){
+  const cfg=configs[view];
+  const host=document.getElementById("view-"+view);
+  let wrap=host.querySelector(".formwrap");
+  if(!wrap){wrap=document.createElement("div");wrap.className="formwrap";host.appendChild(wrap);}
+  wrap.classList.add("open");
+  wrap.innerHTML='<h3>'+(row?"Hariri":"Ongeza")+' '+esc(cfg.title)+'</h3>'+
+    '<form id="adminForm">'+formHTML(cfg.fields(row||{}))+
+    '<div class="form-actions"><button type="submit">Hifadhi</button><button type="button" class="secondary" data-cancel>Funga</button></div></form>';
+  wrap.querySelector("[data-cancel]").onclick=()=>wrap.classList.remove("open");
+  wrap.querySelector("form").onsubmit=e=>{e.preventDefault();submitForm(e.target, view, row&&row.id);};
+}
+
+function payloadFrom(form, cfg){
+  const hasFile=[...form.querySelectorAll('input[type=file]')].some(i=>i.files&&i.files[0]);
+  if(hasFile){
+    const fd=new FormData();
+    cfg.fieldDefs.forEach(d=>{
+      const el=form.elements[d.name]; if(!el) return;
+      if(d.type==="file"){ if(el.files && el.files.length){ for(const f of el.files) fd.append(d.name,f);} return; }
+      if(d.type==="checkbox"){ fd.append(d.name, el.checked ? "true":"false"); return; }
+      if(d.type==="json"){ fd.append(d.name, el.value||"{}"); return; }
+      if(d.type==="number"){ if(el.value!=="") fd.append(d.name, el.value); return; }
+      fd.append(d.name, el.value);
+    });
+    return fd;
+  }
+  const out={};
+  cfg.fieldDefs.forEach(d=>{
+    if(d.type==="file") return;
+    const el=form.elements[d.name];
+    if(!el) return;
+    if(d.type==="checkbox") out[d.name]=el.checked;
+    else if(d.type==="number") out[d.name]=el.value===""?null:Number(el.value);
+    else if(d.type==="json"){try{out[d.name]=JSON.parse(el.value||"{}")}catch(err){out[d.name]={}}}
+    else out[d.name]=el.value;
+  });
+  return out;
+}
+
+async function submitForm(form, view, id){
+  const cfg=configs[view];
+  const btn=form.querySelector('button[type=submit]'); btn.disabled=true;
+  try{
+    const payload=payloadFrom(form,cfg);
+    const url="/api/admin/"+cfg.endpoint+"/"+(id?id+"/":"");
+    await api(url,{method:id?"PATCH":"POST",body:payload});
+    notify(cfg.title+" imehifadhiwa.",true);
+    form.closest(".formwrap").classList.remove("open");
+    await refresh(view,true);
+  }catch(e){notify(e.message,false)}
+  finally{btn.disabled=false}
+}
+
+async function removeRow(view,id){
+  const cfg=configs[view];
+  if(!confirm("Futa "+cfg.title+" hii? Hii haiwezi kutenduliwa.")) return;
+  try{await api("/api/admin/"+cfg.endpoint+"/"+id+"/",{method:"DELETE"});notify(cfg.title+" imefutwa.",true);await refresh(view,true)}
+  catch(e){notify(e.message,false)}
+}
+
+const configs={};
+configs.products={
+  title:"Bidhaa",endpoint:"products",
+  fields:row=>{
+    const cats=state.categories.map(c=>({value:c.id,label:c.name}));
+    const subs=state.subcategories.map(s=>({value:s.id,label:s.name+" â€” "+s.category_name}));
+    return [
+      field("legacy_id","Namba ya bidhaa","number",{value:row.legacy_id||"",required:true}),
+      field("name","Jina (SW)","text",{value:row.name,required:true}),
+      field("name_en","Jina (EN)","text",{value:row.name_en}),
+      field("category_id","Kundi","select",{options:[{value:"",label:"â€” chagua â€”"}].concat(cats),value:row.category_id||""}),
+      field("subcategory_id","Kundi ndogo","select",{options:[{value:"",label:"â€” hakuna â€”"}].concat(subs),value:row.subcategory_id||""}),
+      field("product_type","Aina","text",{value:row.product_type}),
+      field("price","Bei","number",{value:row.price,required:true}),
+      field("old_price","Bei ya zamani","number",{value:row.old_price}),
+      field("tag","Lebo (SW)","text",{value:row.tag}),field("tag_en","Lebo (EN)","text",{value:row.tag_en}),
+      field("description","Maelezo (SW)","textarea",{value:row.description,full:true}),
+      field("description_en","Maelezo (EN)","textarea",{value:row.description_en,full:true}),
+      field("short_description","Maelezo mafupi (SW)","text",{value:row.short_description}),
+      field("short_description_en","Maelezo mafupi (EN)","text",{value:row.short_description_en}),
+      field("image","Picha kuu","file",{accept:"image/*",full:true}),
+      field("gallery_images","Picha za ziada","file",{accept:"image/*",full:true}),
+      field("hidden","Ficha kwenye orodha","checkbox",{value:row.hidden}),
+      field("is_statue","Sanamu","checkbox",{value:row.is_statue}),
+      field("in_stock","Inapatikana","checkbox",{value:row.in_stock!==false}),
+      field("is_active","Imewezeshwa","checkbox",{value:row.is_active!==false}),
+      field("stock_quantity","Idadi ya hisa","number",{value:row.stock_quantity||0})
+    ];
+  }
+};
+configs.products.fieldDefs=configs.products.fields({});
+
+configs.categories={title:"Kundi",endpoint:"categories",fields:row=>[
+  field("name","Jina (SW)","text",{value:row.name,required:true}),
+  field("name_en","Jina (EN)","text",{value:row.name_en}),
+  field("slug","Slug","text",{value:row.slug}),
+  field("sort_order","Agizo","number",{value:row.sort_order||0}),
+  field("show_in_menu","Onyesha kwenye menyu","checkbox",{value:row.show_in_menu!==false})
+]};
+configs.categories.fieldDefs=configs.categories.fields({});
+
+configs.subcategories={title:"Kundi ndogo",endpoint:"subcategories",fields:row=>[
+  field("name","Jina (SW)","text",{value:row.name,required:true}),
+  field("name_en","Jina (EN)","text",{value:row.name_en}),
+  field("category_id","Kundi kubwa","select",{options:state.categories.map(c=>({value:c.id,label:c.name})),value:row.category_id,required:true}),
+  field("sort_order","Agizo","number",{value:row.sort_order||0})
+]};
+configs.subcategories.fieldDefs=configs.subcategories.fields({});
+
+configs.teams={title:"Kikundi",endpoint:"teams",fields:row=>[
+  field("sort_order","Agizo","number",{value:row.sort_order||0}),
+  field("cls","Daraja la CSS","text",{value:row.cls}),
+  field("rel","Kitambulisho","text",{value:row.rel}),
+  field("sw","Yaliyomo SW (JSON)","textarea",{value:JSON.stringify(row.sw||{}),full:true}),
+  field("en","Yaliyomo EN (JSON)","textarea",{value:JSON.stringify(row.en||{}),full:true}),
+  field("image","Picha","file",{accept:"image/*",full:true})
+]};
+configs.teams.fieldDefs=configs.teams.fields({});
+
+configs.bundles={title:"Kifurushi",endpoint:"bundles",fields:row=>{
+  const items=(row.items||[]).map(i=>({product_id:i.product_id,qty:i.quantity,label_sw:i.label_sw,label_en:i.label_en}));
+  return [
+    field("title_sw","Jina (SW)","text",{value:row.title_sw,required:true}),
+    field("title_en","Jina (EN)","text",{value:row.title_en}),
+    field("description_sw","Maelezo (SW)","textarea",{value:row.description_sw,full:true}),
+    field("description_en","Maelezo (EN)","textarea",{value:row.description_en,full:true}),
+    field("sort_order","Agizo","number",{value:row.sort_order||0}),
+    field("is_active","Imewezeshwa","checkbox",{value:row.is_active!==false}),
+    field("items","Bidhaa (JSON: product_id, quantity, label_sw, label_en)","textarea",{value:JSON.stringify(items),full:true})
+  ];
+}};
+configs.bundles.fieldDefs=configs.bundles.fields({});
+configs.bundles.submitOverride=async function(form,id){
+  const fd=new FormData(form);
+  let items=[]; try{items=JSON.parse(fd.get("items")||"[]")}catch(e){}
+  const body={
+    title_sw:fd.get("title_sw"),title_en:fd.get("title_en",''),description_sw:fd.get("description_sw"),
+    description_en:fd.get("description_en"),sort_order:Number(fd.get("sort_order")||0),
+    is_active:form.elements.is_active.checked,
+    items:items.map(i=>({product_id:Number(i.product_id),quantity:Number(i.qty||i.quantity||1),label_sw:i.label_sw||"",label_en:i.label_en||""}))
+  };
+  return api("/api/admin/bundles/"+(id?id+"/":""),{method:id?"PATCH":"POST",body});
+};
+
+const statusBadge=s=>'<span class="badge '+(s==="completed"?"ok":s==="cancelled"?"bad":s==="pending"?"warn":"")+'">'+esc(s)+'</span>';
+
+async function render(view){
+  const host=document.getElementById("view-"+view);
+  const title={overview:"Muhtasari",products:"Bidhaa",categories:"Makundi",subcategories:"Makundi Ndogo",teams:"Vikundi",bundles:"Vifurushi",orders:"Oda",newsletter:"Barua pepe",notifications:"Arifa",users:"Watumiaji"}[view];
+  document.getElementById("viewTitle").textContent=title;
+  if(view==="overview"){
+    const s=await api("/api/admin/stats/");
+    const cards=[["Bidhaa",s.products],["Makundi",s.categories],["Oda",s.orders],["Oda zinazosubiri",s.pending_orders],["Watumiaji",s.users],["Barua pepe",s.newsletter],["Arifa mpya",s.unread_notifications],["Mapato",money(s.revenue)]];
+    let recent=table(["Namba","Mteja","Jumla","Hali","Tarehe"],s.recent_orders.map(o=>"<tr><td>"+esc(o.number)+"</td><td>"+esc(o.customer_name)+"</td><td>"+money(o.total)+"</td><td>"+statusBadge(o.status)+"</td><td>"+esc((o.created_at||"").slice(0,10))+"</td></tr>"));
+    host.innerHTML='<div class="grid">'+cards.map(c=>'<div class="stat"><b>'+esc(c[1])+'</b><span>'+esc(c[0])+'</span></div>').join("")+'</div><div class="card"><h3>Oda za karibuni</h3>'+recent+'</div>';
+    return;
+  }
+  if(view==="orders"){
+    const rows=state.orders.map(o=>'<tr><td>'+esc(o.number)+'</td><td>'+esc(o.customer_name)+'</td><td>'+esc(o.phone)+'</td><td>'+money(o.total)+'</td><td><select data-status="'+o.id+'">'+["pending","confirmed","shipped","completed","cancelled"].map(v=>'<option'+(v===o.status?' selected':'')+'>'+v+'</option>').join("")+'</select></td><td><input type="checkbox" data-wa="'+o.id+'"'+(o.whatsapp_sent?' checked':'')+'></td><td><details><summary>'+o.item_count+' bidhaa</summary><div class="items">'+(o.items||[]).map(i=>esc(i.product_name)+' Ã— '+i.quantity+' = '+money(i.line_total)).join("<br>")+'</div></details></td></tr>');
+    host.innerHTML='<div class="card"><h3>Oda zote</h3>'+table(["Namba","Mteja","Simu","Jumla","Hali","WhatsApp","Bidhaa"],rows)+'</div>';
+    host.querySelectorAll("[data-status]").forEach(el=>el.onchange=async()=>{try{await api("/api/admin/orders/"+el.dataset.status+"/status/",{method:"PATCH",body:{status:el.value}});notify("Hali imebadilishwa.",true)}catch(e){notify(e.message,false)}});
+    host.querySelectorAll("[data-wa]").forEach(el=>el.onchange=async()=>{try{await api("/api/admin/orders/"+el.dataset.wa+"/whatsapp/",{method:"PATCH",body:{whatsapp_sent:el.checked}});notify("Imetumwa WhatsApp.",true)}catch(e){notify(e.message,false)}});
+    return;
+  }
+  if(view==="newsletter"){
+    const rows=state.newsletter.map(n=>'<tr><td>'+esc(n.email)+'</td><td>'+esc(n.source)+'</td><td><input type="checkbox" data-nl="'+n.id+'"'+(n.is_active?' checked':'')+'></td><td>'+esc((n.created_at||"").slice(0,10))+'</td><td><button class="danger" data-del="'+n.id+'">Futa</button></td></tr>');
+    host.innerHTML='<div class="card"><h3>Waliojiandikisha</h3>'+table(["Barua pepe","Chanzo","Inatumika","Tarehe",""],rows)+'</div>';
+    host.querySelectorAll("[data-nl]").forEach(el=>el.onchange=()=>api("/api/admin/newsletter/"+el.dataset.nl+"/",{method:"PATCH",body:{is_active:el.checked}}).then(()=>notify("Imesasishwa.",true)).catch(e=>notify(e.message,false)));
+    host.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>removeRow(view,b.dataset.del));
+    return;
+  }
+  if(view==="notifications"){
+    const rows=state.notifications.map(n=>'<tr><td>'+esc(n.title)+'</td><td>'+esc(n.message)+'</td><td><input type="checkbox" data-read="'+n.id+'"'+(n.is_read?' checked':'')+'></td><td>'+esc((n.created_at||"").slice(0,10))+'</td><td><button class="danger" data-del="'+n.id+'">Futa</button></td></tr>');
+    host.innerHTML='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Arifa</h3><button class="secondary" id="readAll">Soma zote</button></div>'+table(["Kichwa","Ujumbe","Imesomwa","Tarehe",""],rows)+'</div>';
+    host.querySelector("#readAll").onclick=()=>api("/api/admin/notifications/read-all/",{method:"POST",body:{}}).then(async()=>{notify("Zimesomwa.",true);await refresh(view,true)}).catch(e=>notify(e.message,false));
+    host.querySelectorAll("[data-read]").forEach(el=>el.onchange=()=>api("/api/admin/notifications/"+el.dataset.read+"/",{method:"PATCH",body:{is_read:el.checked}}).then(()=>notify("Imesasishwa.",true)).catch(e=>notify(e.message,false)));
+    host.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>removeRow(view,b.dataset.del));
+    return;
+  }
+  if(view==="users"){
+    const rows=state.users.map(u=>'<tr><td>'+esc(u.username)+'</td><td>'+esc(u.name)+'</td><td>'+esc(u.email)+'</td><td>'+esc(u.phone)+'</td><td>'+u.order_count+'</td><td><input type="checkbox" data-staff="'+u.id+'"'+(u.is_staff?' checked':'')+'></td><td><input type="checkbox" data-active="'+u.id+'"'+(u.is_active?' checked':'')+'></td></tr>');
+    host.innerHTML='<div class="card"><h3>Watumiaji</h3>'+table(["Username","Jina","Barua pepe","Simu","Oda","Admin","Inatumika"],rows)+'</div>';
+    const patchUser=(id,key,val)=>api("/api/admin/users/"+id+"/",{method:"PATCH",body:{[key]:val}}).then(()=>notify("Imesasishwa.",true)).catch(e=>notify(e.message,false));
+    host.querySelectorAll("[data-staff]").forEach(el=>el.onchange=()=>patchUser(el.dataset.staff,"is_staff",el.checked));
+    host.querySelectorAll("[data-active]").forEach(el=>el.onchange=()=>patchUser(el.dataset.active,"is_active",el.checked));
+    return;
+  }
+  const cfg=configs[view];
+  let rows=[];
+  if(view==="products") rows=state.products.map(p=>'<tr><td><img class="thumb" src="'+esc(p.image||"")+'"></td><td>'+p.legacy_id+'</td><td><b>'+esc(p.name)+'</b><br><span style="color:var(--muted)">'+esc(p.name_en)+'</span></td><td>'+esc(p.category_name||"")+'</td><td>'+money(p.price)+'</td><td>'+(p.hidden?'<span class="badge warn">Fichi</span>':'')+'</td><td class="actions"><button class="secondary" data-edit="'+p.id+'">Hariri</button><button class="danger" data-del="'+p.id+'">Futa</button></td></tr>');
+  if(view==="categories") rows=state.categories.map(c=>'<tr><td>'+c.id+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.name_en)+'</td><td>'+esc(c.slug)+'</td><td>'+c.sort_order+'</td><td class="actions"><button class="secondary" data-edit="'+c.id+'">Hariri</button><button class="danger" data-del="'+c.id+'">Futa</button></td></tr>');
+  if(view==="subcategories") rows=state.subcategories.map(s=>'<tr><td>'+s.id+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.name_en)+'</td><td>'+esc(s.category_name)+'</td><td>'+s.sort_order+'</td><td class="actions"><button class="secondary" data-edit="'+s.id+'">Hariri</button><button class="danger" data-del="'+s.id+'">Futa</button></td></tr>');
+  if(view==="teams") rows=state.teams.map(t=>'<tr><td><img class="thumb" src="'+esc(t.image||"")+'"></td><td>'+t.sort_order+'</td><td>'+esc(t.sw&&t.sw.t||"")+'</td><td>'+esc(t.en&&t.en.t||"")+'</td><td class="actions"><button class="secondary" data-edit="'+t.id+'">Hariri</button><button class="danger" data-del="'+t.id+'">Futa</button></td></tr>');
+  if(view==="bundles") rows=state.bundles.map(b=>'<tr><td>'+esc(b.title_sw)+'</td><td>'+esc(b.title_en)+'</td><td>'+(b.items||[]).length+'</td><td>'+(b.is_active?'<span class="badge ok">Inatumika</span>':'<span class="badge">Imefichwa</span>')+'</td><td class="actions"><button class="secondary" data-edit="'+b.id+'">Hariri</button><button class="danger" data-del="'+b.id+'">Futa</button></td></tr>');
+  const heads={products:["","#","Jina","Kundi","Bei","","Vitendo"],categories:["#","Jina","EN","Slug","Agizo","Vitendo"],subcategories:["#","Jina","EN","Kundi","Agizo","Vitendo"],teams:["","Agizo","SW","EN","Vitendo"],bundles:["Jina","EN","Bidhaa","Hali","Vitendo"]}[view];
+  host.innerHTML='<div class="card"><div class="toolbar"><input id="search" placeholder="Tafuta..." style="max-width:280px"><button id="add">+ Ongeza '+esc(cfg.title)+'</button></div>'+table(heads,rows)+'</div>';
+  host.querySelector("#add").onclick=()=>{configs[view].fieldDefs=configs[view].fields({});openForm(view,null)};
+  host.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const row=state[view].find(r=>r.id===Number(b.dataset.edit));configs[view].fieldDefs=configs[view].fields(row||{});openForm(view,row)});
+  host.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>removeRow(view,Number(b.dataset.del)));
+  const search=host.querySelector("#search"); if(search) search.oninput=()=>{const q=search.value.toLowerCase();host.querySelectorAll("tbody tr").forEach(tr=>tr.style.display=tr.textContent.toLowerCase().includes(q)?"":"none")};
+}
+
+async function refresh(view, full){
+  if(full){const keys=view==="overview"?Object.keys(state):[view];await Promise.all(keys.map(async k=>{try{state[k]=await api("/api/admin/"+k+"/")}catch(e){}}));}
+  await render(view);
+}
+
+document.querySelectorAll(".navlink[data-view]").forEach(el=>el.onclick=async()=>{
+  document.querySelectorAll(".navlink[data-view]").forEach(n=>n.classList.remove("active"));
+  el.classList.add("active");
+  document.querySelectorAll("main section").forEach(s=>s.hidden=true);
+  document.getElementById("view-"+el.dataset.view).hidden=false;
+  await render(el.dataset.view);
+});
+
+document.getElementById("view-overview").hidden=false;
+loadAll().then(()=>render("overview")).catch(e=>notify(e.message,false));
+})();
+</script>
+</body>
+</html>
+
