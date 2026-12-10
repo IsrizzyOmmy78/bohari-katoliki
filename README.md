@@ -44,7 +44,7 @@ Copy-Item .env.example .env
 
 Then open <http://127.0.0.1:8000/>.
 Dashboard: <http://127.0.0.1:8000/dashboard/> — log in at
-<http://127.0.0.1:8000/dashboard/login/> with username `admin`, password `Bohari@2026`
+<http://127.0.0.1:8000/dashboard/login/> with username `admin`, password `bohari2026`
 (staff only; change it before deploying). The dashboard manages products, categories,
 subcategories, teams, bundles, orders, newsletter, notifications and users without using
 Django admin. Django admin at <http://127.0.0.1:8000/admin/> remains available as a fallback.

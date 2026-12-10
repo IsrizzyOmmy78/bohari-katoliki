@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 from django.utils.text import slugify
@@ -256,11 +257,29 @@ class Command(BaseCommand):
                 )
             imported_bundles += 1
 
+        admin_user, admin_created = get_user_model().objects.get_or_create(
+            username="admin",
+            defaults={
+                "email": "admin@bohari.local",
+                "is_staff": True,
+                "is_superuser": True,
+            },
+        )
+        admin_user.is_staff = True
+        admin_user.is_superuser = True
+        admin_user.set_password("bohari2026")
+        admin_user.save()
+
         self.stdout.write(
             self.style.SUCCESS(
                 f"Import complete: {imported_products} products, "
                 f"{len(categories)} categories, {len(subcategories)} subcategories, "
                 f"{imported_teams} teams, {imported_bundles} bundles."
+            )
+        )
+        self.stdout.write(
+            self.style.SUCCESS(
+                "Dashboard admin ready: username 'admin', password 'bohari2026'."
             )
         )
         if skipped_images:
